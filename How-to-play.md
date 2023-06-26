@@ -54,6 +54,8 @@ Words are formed horisontally from left to right and vertically from top to bott
 
 Every word formed with the proposed tiles, both along and across the proposal, is looked up in the dictionary, and only if all proposed words are found in the game's dictionary is the play accepted.
 
+In addition to running when a player locks in a play, the validation check is also performed every time a tile is proposed or unproposed. The result of the validation is shown on the proposed play display. If the display shows _invalid_, the proposal did not pass validation. Pressing the play button will reveal why the proposal failed in more detail, either informing the player about invalid placement or, if the placement is valid, invalid words.
+
 # Points calculation
 
 Every letter included in the proposed words, both proposed and already placed, is counted towards the points calculation. Since proposed letters can each create up to two new words (horisontally and vertically), their value can count twice. 
@@ -61,6 +63,8 @@ Every letter included in the proposed words, both proposed and already placed, i
 The modifiers on the board affect the points calculation. These modifiers are _double letter_ (DL), _triple letter_ (TL), _double word_ (DW) and _triple word_ (TW). A modifier is applied if a play is locked in with a tile proposed on top of it. A modifier can only apply on a single turn, and will thus have no effect under previously-placed tiles. However, under proposed tiles, the modifier is applied once for every word the tile is used in (so up to two times). The letter modifiers (DL and TL) are applied before word modifiers (DW and TW). As the names would suggest, double and triple letter modifiers will double or triple the points value of the letters proposed on top of them. Double and triple word modifiers, on the other hand, either double or triple the value of the entire words proposed on them. The modifiers are multiplicative, so a word spanning across two double word modifiers will have its points value multiplied by four. 
 
 An additional 40 points is awarded if a player successfully uses all seven letters from the hand on a single turn. 
+
+To help the player decide on their plays, the proposed play display will show the points value of the current proposal if it is found to be valid. 
 
 ## Ending the game
 
