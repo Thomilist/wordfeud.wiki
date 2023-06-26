@@ -58,3 +58,14 @@ Every word formed with the proposed tiles, both along and across the proposal, i
 
 # Points calculation
 
+Every letter included in the proposed words, both proposed and already placed, is counted towards the points calculation. Since proposed letters can each create up to two new words (horisontally and vertically), their value can count twice. 
+
+The modifiers on the board affect the points calculation. These modifiers are _double letter_ (DL), _triple letter_ (TL), _double word_ (DW) and _triple word_ (TW). A modifier is applied if a play is locked in with a tile proposed on top of it. A modifier can only apply on a single turn, and will thus have no effect under previously-placed tiles. However, under proposed tiles, the modifier is applied once for every word the tile is used in (so up to two times). The letter modifiers (DL and TL) are applied before word modifiers (DW and TW). As the names would suggest, double and triple letter modifiers will double or triple the points value of the letters proposed on top of them. Double and triple word modifiers, on the other hand, either double or triple the value of the entire words proposed on them. The modifiers are multiplicative, so a word spanning across two double word modifiers will have its points value multiplied by four. 
+
+An additional 40 points is awarded if a player successfully uses all seven letters from the hand on a single turn. 
+
+## Ending the game
+
+There are two ways for the game to end. The first option is if three turns in a row are passed. This would typically be the case if neither player can find a valid play and the letter pool is empty, meaning swapping is not an option. The second option is if the letter pool is empty and a player empties their hand. 
+
+When the game ends, each player has the combined value of the letters in their hand substracted from their total score. This same amount is then added to the opponent's hand if theirs is empty. Then, the player with the highest score wins the game - or a draw is declared if the scores are equal.
