@@ -1,9 +1,60 @@
-# Objective
+# Introduction
 
 The goal of the game is to score points by placing letters on the board to form words. Two players take turns to play their letters, and once the game ends, the player with the most points wins.
 
-# The letters
+# The interface
+
+![interface](https://github.com/Thomilist/wordfeud/assets/66553086/031baa1a-8fa1-4785-81fd-d1ea7ed20459)
+
+As shown on the picture above, the interface can be divided into seven elements:
+
+1. Menu bar
+2. Header
+3. Board
+4. Proposed play display
+5. Hand
+6. Buttons
+7. Letter pool display
+
+Now that these have been named, we can move on to more detailed explanations with greater ease.
+
+# Tiles and letters
+
+There are two types of tile: _normal_ and _wildcard_. Normal tiles represent a single letter, and they are labeled with a points value in the top right corner. 
+
+![normal letter](https://github.com/Thomilist/wordfeud/assets/66553086/055d1324-9504-442b-9c3f-2379b8bdc47a)
+
+On the other hand, wildcard tiles do not represent a specific letter. Instead, the tile is drawn blank. When placed on the board, it will prompt the player to choose which letter the tile will represent. Placing a wildcard tile back in the hand will unset the letter. Wildcards are very flexible, but the downside is that they have a value of 0 points.
+
+![wildcard letter](https://github.com/Thomilist/wordfeud/assets/66553086/3c9c4a27-ec09-4dd6-bd91-8872d7ca8418)
+
+In a typical game, the majority of the tiles will be of the normal, fixed-letter variety, while only a couple of wildcard tiles will be present.
 
 # The hand
 
+Each player has a hand with seven spaces for tiles. At the start of a player's turn, letters will be drawn at random from the letter pool and added to the player's hand until either the hand is full or the letter pool is empty. The letter pool display at the bottom right of the interface shows how many letters remain to be drawn. 
+
+Tiles can also be moved around in the hand. Left-clicking on a tile will _select_ it, and it will now follow the mouse. With a tile selected, left-clicking on an empty space will place it in that space. Alternatively, left-clicking on another tile will place the selected tile in its place, instead selecting the other tile. Another way to move tiles around is to use the _shuffle_ button. Pressing the shuffle button will randomly reorder the tiles in hand. This can help identify potential words that can be made.
+
+If the player is not happy with the tiles in hand, and there are still tiles remaining in the letter pool, the _swap_ button can be used. Pressing the swap button enters swap mode, and left-clicking on the tiles in hand will now mark or unmark them for swapping. Marked tiles have a red cross drawn over them. In swap mode, two new buttons are available: _confirm_ and _cancel_. If at least one tile is marked for swapping, pressing the confirm button will return the marked tiles to the letter pool, and then randomly draw tiles to fill up their spaces. Swap mode is then exited, and the player's turn is ended. Pressing cancel will instead exit swap mode without swapping any tiles and without ending turn.
+
 # The board
+
+The board is where the magic happens. It is here that letters are placed to form words, and words are converted into points. The board has 225 spaces arranged in a 15x15 grid. Most of the spaces are dark grey and have no special effects, but a few of the spaces are different. In the middle of the board is the light grey _start_ space. The first word to be placed must cover the start space, but aside from that, it has no additional effects. Then there are more colourful spaces with _modifiers_, which can greatly contribute to a player's score if used well. We will get back to the modifiers in a moment.
+
+Placing tiles on the board works the same way as in the hand. Select a tile from the hand by left-clicking on it, and place it on the board by left-clicking again on an empty space on the board. This tile is now considered _proposed_ and will be drawn slightly darker. Like tiles in the hand, proposed tiles are still free to be selected and moved around, and left-clicking on a proposed tile with a tile already selected will switch them around. Proposed tiles can also be returned to the hand, either manually or by using the _clear_ button. When at least one tile is proposed, the clear button becomes available, and pressing it will return all proposed tiles to the hand.
+
+With one or more tiles proposed, the _play_ button is available. Pressing the play button will attempt to validate the words formed by the proposed tiles, and, if successful, will calculate the points value of the play and lock the proposed letters in place. The player's turn is then ended, and the newly-locked tiles will be drawn with a yellow tint until the end of the next turn, at which point they will return to their original white colouring.
+
+# Word validation
+
+For a play to be accepted, its placement must be valid, and any and all words formed must be found in the game's dictionary. 
+
+The placement rules dictate that the proposed tiles may only be placed in a single line, either horisontally or vertically. Additionally, the placement must be contiguous - no empty spaces are allowed between proposed tiles, but mixing proposed and previously-placed tiles is allowed. The placement must also be in direct contact (horisontally or vertically, but not diagonally) with previously-placed tiles, or, if no tiles have been placed yet, the placement must cover the start space. 
+
+Words are formed horisontally from left to right and vertically from top to bottom, but not diagonally. Every proposed tile will attempt to form new words with the tiles it is in direct contact with, both horisontally and vertically; along the proposal and across it. Single-letter words are not counted unless it is the first word to be played (meaning only a single tile is placed on the start space). 
+
+Every word formed with the proposed tiles, both along and across the proposal, is looked up in the dictionary, and only if all proposed words are found in the game's dictionary is the play accepted.
+
+# Points calculation
+
