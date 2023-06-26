@@ -19,7 +19,9 @@ These and more are all questions worth asking when designing a Wordfeud AI, but 
 
 ### Algorithm
 
+The algorithm chosen for Player AI is based on the brute-force approach mentioned earlier, where every combination of letters and placements is evaluated in search of the highest value play here and now. Future concerns are disregarded completely. This approach was chosen for its algorithmic simplicity, allowing for functioning and correct code to be written and understood with less difficulty. Had it proven not to live up to the stated design goals, a different approach would have been considered.
 
+To cover every possibility, the algorithm iterates over every space twice: once horisontally and once vertically. This means every space will be tried as the starting point of a word in both directions. On this space, the algorithm checks if the space is out of bounds or if there is already a letter placed here. If those checks pass, the algorithm then iterates over the available letters in hand. For each of the available letters, it will place it on the current space, mark it as unavailable in the hand, evaluate the proposed play, and then finally invoke itself recursively on the next tile in the line - this time with one fewer letter available to iterate over. An additional iteration step is inserted for wildcard letters to allow them to assume every possible value. When the call stack is finally unwound, every combination of letters has been evaluated, and the best play starting on this space and going in the chosen direction has been found. Repeat for both directions and every space, and this covers the entire board.
 
 ### Optimisations
 
