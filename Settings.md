@@ -6,7 +6,7 @@ The settings menu can be accessed from the menu bar in the top left corner of th
 
 ## Dictionary
 
-Applies: new game
+Applies: new game<br>
 Default: `English`
 
 This setting allows the user to choose between the available dictionaries and their associated letter pools.
