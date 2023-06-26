@@ -85,6 +85,26 @@ tryLetterAndRecurse(letter, space)
 
 ### Optimisations
 
+The basic algorithm is not particularly efficient. It completely disregards the positions of existing letters on the board, and frequently attempts to validate words that are obviously invalid from placement alone. This means a lot of irrelevant spaces are tried, and for every attempt, an expensive placement check is carried out. Should the placement check pass, collection and validation of all the words is also a costly affair. This all results in very long turn times, often more than a minute long even for simple plays.
+
+When the aim is to reduce computation time, there are (in very broad terms) two options: make the code do less, or throw more hardware at the problem. As it turns out, Player AI has obvious steps to take down both paths. Let's first start by doing less, since these optimisations will benefit all users regardless of hardware.
+
+#### Ignoring irrelevant lines
+
+In the actual code, iterating over all the spaces on the board is done by first iterating over the two directions (horisontal and vertical), then iterating over the lines that align with these directions (from index 0 to 14), and finally iterating within these lines (again from index 0 to 14 since the board is a perfect square). 
+
+In many cases, some lines on the board will be completely irrelevant, as no matter how many letters are placed in any position along them, the placement will be invalid. An example of such a case can be seen on the picture below, where the irrelevant lines have been marked with red:
+
+![irrelevant_lines](https://github.com/Thomilist/wordfeud/assets/66553086/125adc68-f197-48ef-917b-dfdf8e1563d9)
+
+Finding the irrelevant lines is trivial: If there is no letter on or adjacent to the line, and if the start space is not on the line, then the line is irrelevant. It can then be skipped entirely when iterating over the lines on the board, saving countless meaningless checks. 
+
+#### Pre-validating placements
+
+#### Exiting word evaluation early
+
+#### More efficient implementations
+
 ## Difficulty
 
 # Boards
