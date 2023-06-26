@@ -23,6 +23,65 @@ The algorithm chosen for Player AI is based on the brute-force approach mentione
 
 To cover every possibility, the algorithm iterates over every space twice: once horisontally and once vertically. This means every space will be tried as the starting point of a word in both directions. On this space, the algorithm checks if the space is out of bounds or if there is already a letter placed here. If those checks pass, the algorithm then iterates over the available letters in hand. For each of the available letters, it will place it on the current space, mark it as unavailable in the hand, evaluate the proposed play, and then finally invoke itself recursively on the next tile in the line - this time with one fewer letter available to iterate over. An additional iteration step is inserted for wildcard letters to allow them to assume every possible value. When the call stack is finally unwound, every combination of letters has been evaluated, and the best play starting on this space and going in the chosen direction has been found. Repeat for both directions and every space, and this covers the entire board.
 
+Pseudocode describing the algorithm can be seen below. The real code is available in [PlayerAIWorker.cpp](https://github.com/Thomilist/wordfeud/blob/main/src/PlayerAIWorker.cpp#L154).
+
+```
+for (direction in {horisontal, vertical})
+{
+    for (space in board)
+    {
+        findPlayRecursively(space)
+    }
+}
+
+findPlayRecursively(space)
+{
+    if (space.outOfBounds())
+    {
+        return
+    }
+
+    if (space.isOccupied())
+    {
+        findPlayRecursively(space + 1)
+    }
+
+    for (letter in hand)
+    {
+        if (letter is unavailable)
+        {
+            continue
+        }
+        
+        if (letter is wildcard)
+        {
+            for (value in alphabet)
+            {
+                letter = value
+                tryLetterAndRecurse(letter, space)
+            }
+        }
+        else
+        {
+            tryLetterAndRecurse(letter, space)
+        }
+    }
+}
+
+tryLetterAndRecurse(letter, space)
+{
+    space.placeLetter(letter)
+    letter.markUnavailable()
+    evaluateProposedPlay()
+
+    tryLetter(space + 1)
+
+    space.removeLetter(letter)
+    letter.markAvailable()
+    return
+}
+```
+
 ### Optimisations
 
 ## Difficulty
