@@ -44,6 +44,7 @@ findPlayRecursively(space)
     if (space.isOccupied())
     {
         findPlayRecursively(space + 1)
+        return
     }
 
     for (letter in hand)
