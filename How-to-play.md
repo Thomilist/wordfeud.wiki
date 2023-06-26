@@ -69,3 +69,47 @@ An additional 40 points is awarded if a player successfully uses all seven lette
 There are two ways for the game to end. The first option is if three turns in a row are passed. This would typically be the case if neither player can find a valid play and the letter pool is empty, meaning swapping is not an option. The second option is if the letter pool is empty and a player empties their hand. 
 
 When the game ends, each player has the combined value of the letters in their hand substracted from their total score. This same amount is then added to the opponent's hand if theirs is empty. Then, the player with the highest score wins the game - or a draw is declared if the scores are equal.
+
+# Menu items
+
+The menu bar in the top left corner of the program contains a few different items, ranging from settings and high scores to help and updates.
+
+## Game
+
+The _game_ menu holds menu items related to the gameplay.
+
+### New game
+
+Shortcut: `F2`
+
+Selecting this menu item will start a new game. If a game is already in progress, it will be interrupted, and its results will not be saved.
+
+### Records
+
+Shortcut: `F3`
+
+This menu item will open a dialog to display the highest scores that have been set. The dialog is split into three tabs: one for scores set by human players, one for AI, and one for both combined. Only the 50 best scores from humans and 50 from AI are saved, meaning up to 100 scores can be present on the combined leaderboard.
+
+### Settings
+
+Shortcut: `Esc`
+
+The game settings are accessed through this menu item. Here you can choose the dictionary and associated letter pool to use, edit player names, adjust AI difficulty and more. Some of the cosmetic settings can be applied mid-game, but most settings only take effect from the start of a new game.
+
+## Help
+
+Aside from help, this is the place to go for those curious about the program itself.
+
+### View help
+
+Shortcut: `F1`
+
+Opens the help page in a web browser. You probably already know this, since you're reading that exact help page right now.
+
+### Check for updates
+
+This menu item can be used to manually trigger an update check. The program will check the [releases](https://github.com/Thomilist/wordfeud/releases) here on GitHub, and a dialog box will inform the user if there is newer release available and provide a link to the release page if there is. It is not necessary to run this check manually, since it is performed automatically at program startup if no check has occurred in the preceding 24 hours.
+
+### Open on GitHub
+
+Selecting this item will open [`Thomilist/wordfeud`](https://github.com/Thomilist/wordfeud) here on GitHub. If you're curious about the inner workings of the game, then there's no better place to look!
