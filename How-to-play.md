@@ -2,7 +2,7 @@
 
 The goal of the game is to score points by placing letters on the board to form words. Two players take turns to play their letters, and once the game ends, the player with the most points wins.
 
-# The interface
+# Interface
 
 ![interface](https://github.com/Thomilist/wordfeud/assets/66553086/031baa1a-8fa1-4785-81fd-d1ea7ed20459)
 
