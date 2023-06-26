@@ -16,9 +16,9 @@ As shown on the picture above, the interface can be divided into seven elements:
 
 Now that these have been named, we can move on to more detailed explanations with greater ease.
 
-## Header
+# Header
 
-The header contains a bit of information about the ongoing game. Each players name and score is display at the sides, with an indication below the score showing whose turn it is. In the middle, the header also displays information about the last turn - which player made what play and for how many points.
+The header contains a bit of information about the ongoing game. Each players name and score is displayed at the sides, with an indication below the score showing whose turn it is. In the middle, the header also displays information about the last turn - which player made what play and for how many points.
 
 # Tiles and letters
 
