@@ -196,7 +196,7 @@ To visualise the reference value scaling in relation to points values and diffic
 
 Given that the highest difficulty setting produces the best plays that Player AI can possibly do, it makes sense to present the difficulty options as percentages, with the highest setting being 100%. The lowest difficulty setting then becomes 10%.
 
-In the code, the difficulty scaling is applied in the `updateBestPlay` function in [PlayerAIWorker.cpp](https://github.com/Thomilist/wordfeud/blob/main/src/PlayerAIWorker.cpp#L320).
+In the code, the difficulty scaling is applied in the `updateBestPlay` function in [PlayerAIWorker.cpp](https://github.com/Thomilist/wordfeud/blob/main/src/PlayerAIWorker.cpp#L321).
 
 # A lesson in forward thinking
 
