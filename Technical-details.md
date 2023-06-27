@@ -117,6 +117,10 @@ This optimisation, while much simpler than the others, is still very beneficial 
 
 However, with the algorithm's brute-force approach, it only matters if any word is invalid, not how many or which ones. This means the evaluation can be optimised by simply reordering the operations: When finding the new words, each word should be validated immediately. As soon as a word is found to be invalid, the evaluation is aborted, and computation time is saved.
 
+#### Avoiding duplicate lookups
+
+
+
 #### More efficient implementations
 
 Running less work through the same algorithms is one way to save time, but replacing an algorithm with a more efficient one, while typically less obvious to spot and more difficult to implement, is just as valid. An example of this is found in word finding algorithm, which is run immediately after a successful placement check to determine which new words have been formed by a proposal.
