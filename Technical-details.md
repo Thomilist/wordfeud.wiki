@@ -194,7 +194,7 @@ To visualise the reference value scaling in relation to points values and diffic
 
 ![difficulty](https://github.com/Thomilist/wordfeud/assets/66553086/1ce42635-ce33-4f8e-b793-d192ced95730)
 
-Given that the highest difficulty setting produces the best plays that Player AI can possibly do, it makes sense to present the difficulty options as percentages, with highest setting being 100%. The lowest difficulty setting then becomes 10%.
+Given that the highest difficulty setting produces the best plays that Player AI can possibly do, it makes sense to present the difficulty options as percentages, with the highest setting being 100%. The lowest difficulty setting then becomes 10%.
 
 # A lesson in forward thinking
 
