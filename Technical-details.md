@@ -171,6 +171,7 @@ While not particularly groundbreaking, the redesign process served as a bit of a
 Reusing the same code for things that might appear to be unrelated is a bit of a joke in game development, but like with many good jokes, it's not entirely untrue.
 
 ![gamedev meme](https://github.com/Thomilist/wordfeud/assets/66553086/162a5f62-e634-4d15-8175-5fb380048c0c)
+<img src="[drawing.jpg](https://github.com/Thomilist/wordfeud/assets/66553086/162a5f62-e634-4d15-8175-5fb380048c0c)" alt="gamedev meme" width="200"/>
 
 For `Thomilist/wordfeud`, this is particularly relevant when it comes to the boards. Obviously, what the player considers _the board_ is implemented with a board class - RenderedBoard specifically, since it needs to be visible and interactive. However, that's not the only "board" that the player sees. When you think about it, the player's hand is really just a 1x7 board, right? In fact, there is nothing in the code that wouldn't work with a hand of arbitrary dimensions. 
 
