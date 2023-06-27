@@ -75,7 +75,7 @@ tryLetterAndRecurse(letter, space)
     letter.markUnavailable()
     evaluateProposedPlay()
 
-    tryLetter(space + 1)
+    findPlayRecursively(space + 1)
 
     space.removeLetter(letter)
     letter.markAvailable()
