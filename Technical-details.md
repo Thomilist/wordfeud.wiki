@@ -190,9 +190,11 @@ The equation above is used to calculate a reference value based on the difficult
 
 From testing, a range of randomly generated numbers from 0 to 50000 was found to be suitable to create enough disparity between difficulties, since this means only very few plays are kept, particularly on the lowest difficulties. The reasoning behind the large random range and the multiplication by 1000 in the reference value calculating is that this achieves good resolution while relying strictly on integer operations, as these generally perform better than floating point operations.
 
-To visualise the reference value scaling in relation to points values and difficulty settings, they have been plotted on the chart below. Do note that the vertical axis tops out at only 10000, while the random range is five times greater.
+To visualise the reference value scaling in relation to points values and difficulty settings, they have been plotted on the chart below. Do note that the vertical axis tops out at only 10000, while the random range is five times greater. Additionally, the reference value for difficulty 10 is not used, since the highest difficulty excludes the difficulty scaling entirely, resulting in the highest possible value play.
 
 ![difficulty](https://github.com/Thomilist/wordfeud/assets/66553086/1ce42635-ce33-4f8e-b793-d192ced95730)
+
+Given that the highest difficulty setting produces the best plays that Player AI can possibly do, it makes sense to present the difficulty options as percentages, with highest setting being 100%. The lowest difficulty setting then becomes 10%.
 
 # A lesson in forward thinking
 
