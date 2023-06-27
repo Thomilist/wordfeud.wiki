@@ -12,10 +12,10 @@ But what makes a play the *best*? Is it simply the amount of points it yields he
 
 These and more are all questions worth asking when designing a Wordfeud AI, but they should be held up against tangible design goals. For Player AI, these were the following:
 
-- It must be a strong opponent; it should beat the average player handily.
-- It must be fast; turns should be measured in seconds, not minutes, and a full game of AI vs. AI should be concluded in only a few minutes.
-- It must be error-free; invalid plays, softlocks and hardlocks are not acceptable and should never occur.
-- It does not have to be perfect; it is okay disregard pieces of information, to miss the "best" play (if this is even possible to define objectively), and to lose to top-level players or a perfect opponent.
+1. It must be a strong opponent; it should beat the average player handily.
+2. It must be fast; turns should be measured in seconds, not minutes, and a full game of AI vs. AI should be concluded in only a few minutes.
+3. It must be error-free; invalid plays, softlocks and hardlocks are not acceptable and should never occur.
+4. It does not have to be perfect; it is okay disregard pieces of information, to miss the "best" play (if this is even possible to define objectively), and to lose to top-level players or a perfect opponent.
 
 ### Algorithm
 
@@ -158,7 +158,41 @@ To _actually_ fix the problem, inspiration was taken from the parts of the progr
 
 ## Difficulty
 
-TODO: Describe difficulty implementation
+There are many ways to implement variable difficulty. Should you provide Player AI with a reduced dictionary? Maybe cap the amount of points it is allowed to score in a single turn? Randomly filter out some of the valid plays, or filter them out based on criteria such as word length or points value? Or perhaps skip iterations to miss some of the plays in the first place? As was the case with the overarching Player AI algorithm, these design choices should be held up against a set of design goals:
+
+1. Minimal performance overhead; turn time should not be noticeably increased.
+2. No rule breaking; no modified points calculations or validity checks.
+3. Same high difficulty at the highest setting.
+4. Easily beatable at the lowest difficulty.
+5. Gradual increase in difficulty across intermediate settings from lowest to highest difficulty.
+
+The third goal is very easy to meet: simply disable any difficulty modifications on the highest setting. The remaining goals are a different story, however. 
+
+Explicit difficulty settings in video games are often done in one of two ways: named options (e.g. Easy, Medium, Hard, Expert) or a numeric scale. With named options, the relation between the different difficulties is not very strict, only implying that some are harder than others. This is useful if the difficulties are implemented in terms that can be difficult to quantify, such as with different moves or new gear. On the other hand, using a numeric scale for difficulty lends itself well to implementations that are more gradual and purely numeric. This can be used when scaling elements such as health bars and damage values, or for behaviour controlled by mathematical equations.
+
+The named options would be suitable if Player AI had unique elements to its algorithm that could be toggled on and off, such as lookahead or consideration for the letter pool and the opponent's options. Since this is not the case, and Player AI only runs a brute-force search, the numeric scale seems fitting as a basis for the difficulty options. This would also facilitate the fifth design goal rather well. 
+
+The decision is made to have ten steps on the difficulty scale. The intent is to have enough different difficulties that most players should be able to find a fitting opponent, but not so many that they can be difficult to tell apart. Internally, these are givens the numbers 1 to 10. 
+
+The next step is to figure out where to implement the difficulty scaling? This can have significant implications regarding the first design goal of minimal performance overhead. Skipping some of the iterations of the search on lower difficulties would certainly fulfill the performance requirement, but this is not closely related to the actual words found, and may be difficult to tune as a result. Another place to step in is at the moment a new best play has been found, but before it is saved. Here, the words and their points values are directly accessible for algorithmic tuning, and any code added here would only run in the few iterations that actually find a new best play, resulting in only a small performance penalty. This seems like a good place to start.
+
+To introduce some variability and make Player AI still feel dynamic at lower difficulties, weighted randomness could be used. The first difficulty implementations used a very basic algorithm: Produce a random number from 1-10, and compare it to the difficulty setting, which also ranges from 1-10. If the difficulty value is equal to or higher than the random number, the newly found best play is kept.
+
+This initial implementation does work, but it does not meet the design goals. Notably, the different difficulties are very close in "skill", and the lowest difficulty, although it tends to score slightly fewer points than the highest setting, is still very hard to beat. Perhaps a more intelligent solution is required? 
+
+To Player AI, what makes a play good is the points value. Weighting the randomness with both the difficulty value _and_ the points value could therefore yield improved results. But how aggressively should the randomness with weighted? Given that the typical game dictionary contains hundreds of thousands of words, probably very aggressively. With this in mind, a new equation is proposed:
+
+$$
+{\mathrm{{ref}}{\left({{{d}},\:{{p}}}\right)}}:={{\frac{{d}^{2}}{{1}+{p}}}\cdot{1000}}
+$$
+
+The equation above is used to calculate a reference value based on the difficulty setting `d` and the points value `p`. Higher difficulty and lower points value both contribute to a higher reference value, whereas lower difficulties and higher points values quickly diminish the reference value. The reference value is then compared to a randomly generated number, and if the reference value is higher, the newly found best play is kept. This means that high points value plays are less likely to be kept, but higher difficulties have an increased chance to keep any given play.
+
+From testing, a range of randomly generated numbers from 0 to 50000 was found to be suitable to create enough disparity between difficulties, since this means only very few plays are kept, particularly on the lowest difficulties. The reasoning behind the large random range and the multiplication by 1000 in the reference value calculating is that this achieves good resolution while relying strictly on integer operations, as these generally perform better than floating point operations.
+
+To visualise the reference value scaling in relation to points values and difficulty settings, they have been plotted on the chart below. Do note that the vertical axis tops out at only 10000, while the random range is five times greater.
+
+![difficulty](https://github.com/Thomilist/wordfeud/assets/66553086/1ce42635-ce33-4f8e-b793-d192ced95730)
 
 # A lesson in forward thinking
 
