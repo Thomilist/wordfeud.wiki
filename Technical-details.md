@@ -196,6 +196,8 @@ To visualise the reference value scaling in relation to points values and diffic
 
 Given that the highest difficulty setting produces the best plays that Player AI can possibly do, it makes sense to present the difficulty options as percentages, with the highest setting being 100%. The lowest difficulty setting then becomes 10%.
 
+In the code, the difficulty scaling is applied in the `updateBestPlay` function in [PlayerAIWorker.cpp](https://github.com/Thomilist/wordfeud/blob/main/src/PlayerAIWorker.cpp#L320).
+
 # A lesson in forward thinking
 
 Early in development, when Player AI was merely a small note on the mental roadmap, there was only a single _Board_ class. This class therefore held all functionality regarding not only the contents of the board, but also its rendering and user interaction. Validation and evaluation of plays, however, was handled by the overarching _Game_ class. This was all fine in the early stages when the game only supported human players, but trouble arose when Player AI came to be.
