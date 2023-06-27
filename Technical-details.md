@@ -158,6 +158,8 @@ To _actually_ fix the problem, inspiration was taken from the parts of the progr
 
 ## Difficulty
 
+TODO: Describe difficulty implementation
+
 # A lesson in forward thinking
 
 Early in development, when Player AI was merely a small note on the mental roadmap, there was only a single _Board_ class. This class therefore held all functionality regarding not only the contents of the board, but also its rendering and user interaction. Validation and evaluation of plays, however, was handled by the overarching _Game_ class. This was all fine in the early stages when the game only supported human players, but trouble arose when Player AI came to be.
