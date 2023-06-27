@@ -183,7 +183,7 @@ This initial implementation does work, but it does not meet the design goals. No
 To Player AI, what makes a play good is the points value. Weighting the randomness with both the difficulty value _and_ the points value could therefore yield improved results. But how aggressively should the randomness with weighted? Given that the typical game dictionary contains hundreds of thousands of words, probably very aggressively. With this in mind, a new equation is proposed:
 
 $$
-{\mathrm{{ref}}{\left({{{d}},\:{{p}}}\right)}}={{\frac{{d}^{2}}{{1}+{p}}}\cdot{1000}}
+{\mathrm{{ref}}{\left({{{d}},{{p}}}\right)}}={{\frac{{d}^{2}}{{1}+{p}}}\cdot{1000}}
 $$
 
 The equation above is used to calculate a reference value based on the difficulty setting `d` and the points value `p`. Higher difficulty and lower points value both contribute to a higher reference value, whereas lower difficulties and higher points values quickly diminish the reference value. The reference value is then compared to a randomly generated number, and if the reference value is higher, the newly found best play is kept. This means that high points value plays are less likely to be kept, but higher difficulties have an increased chance to keep any given play.
