@@ -101,11 +101,48 @@ Finding the irrelevant lines is trivial: If there is no letter on or adjacent to
 
 #### Pre-validating placements
 
+A human player can place letters wherever they please, so for them, the placement checks need to be rigorous. However, the placement habits of Player AI can be restricted and well-defined, so it should be possible to get away with a less thorough placement check here, or perhaps no placement check at all. After all, if it can be guaranteed that an invalid placement will never occur, why even check?
+
+The original algorithm is actually already close to achieving this goal. Iterating in only one direction at a time, the proposed letters will always be contained within the same line, and since the algorithm only skips over spaces that already have letters on them, the proposals are guaranteed to be contiguous as well. This leaves only one requirement unmet: connection to the start space, either directly or through other letters. 
+
+To fulfill the final requirement, the board is first run through what has here been called a _touch evaluation_. Every space on the board is assigned a touch value, either 0 or 1. When no letters have been placed, this assignment is trivial: the start space is assigned 1, and every other space is assigned 0. However, slightly more effort is required for touch evaluations of more developed boards. In these cases, every space on the board is iterated over, and for each one, its neighbouring spaces are checked. If any of the evaluated space's neighbouring spaces contain a letter, the evaluated space is assigned the touch value 1. Otherwise, it is assigned 0. This is perhaps more easily understood with a picture, as seen below:
+
+![image](https://github.com/Thomilist/wordfeud/assets/66553086/c84b523d-428a-49d7-a1b6-cd9c5531714a)
+
+On the picture, spaces with touch value 1 have been marked, with touch value 0 being omitted for clarity. The result is a board perhaps more reminiscent of Minesweeper than Wordfeud. The touch evaluation is used in the algorithm right after a letter is placed, but before the proposed play is evaluated. The algorithm keeps track of a touch score, and whenever a letter is placed, the touch value of the space it is placed on is added to the touch score. If the score is greater than 0, that then means the proposal is connected to the start, either directly or through other letters, and only then is the proposal evaluated. Correspondingly, the touch value is subtracted from the touch score again once the letter is removed.
+
 #### Exiting word evaluation early
+
+This optimisation, while much simpler than the others, is still very beneficial to the performance of the algorithm. Originally, the placement validation and word evaluation were developed with human players in mind. Here, performance is not critical, as evaluation is only trigged when proposing or unproposing a letter, or when pressing the play button. In the latter case, all words have to be evaluated, even if one is found invalid, since the game in this case displays a list of invalid words to the player. Therefore, the evaluation was implemented in a very simple, step-by-step manner: first check the placement, then find the all the new words, and finally validate and score the words.
+
+However, with the algorithm's brute-force approach, it only matters if any word is invalid, not how many or which ones. This means the evaluation can be optimised by simply reordering the operations: When finding the new words, each word should be validated immediately. As soon as a word is found to be invalid, the evaluation is aborted, and computation time is saved.
 
 #### More efficient implementations
 
+Running less work through the same algorithms is one way to save time, but replacing an algorithm with a more efficient one, while typically less obvious to spot and more difficult to implement, is just as valid. An example of this is found in word finding algorithm, which is run immediately after a successful placement check to determine which new words have been formed by a proposal.
+
+In the original implementation, the word finding algorithm iterated over every line on the board, looking through the line one space at a time. When a letter was found, it would be noted, and every successive letter would be appended to the note. Once an empty space or the far edge of the board was reached, it would check if any of the noted letters were proposed this turn. If so, a new word was found. If not, and if there was more board left in the line, it would continue searching for a new word further down the line. Otherwise, it would simply return without finding a new word.
+
+Once again, filtering out irrelevant lines was an obvious optimisation to make, with the only relevant lines being the ones containing a proposed letter, but the word finding algorithm was still needlessly inefficient. After all, the positions of the proposed letters are known in advance, so why not simply start looking from the proposed letters themselves rather than searching through entire lines? For this to work, the algorithm must look in all four directions from the proposed letters, searching left and right to potentially find a horisontal word, and above and below for a vertical word. To implement this, a [double-ended queue](https://en.wikipedia.org/wiki/Double-ended_queue) was used, allowing letters to be appended to both the front and back efficiently. Like before, the search is stopped when an empty space of the edge of the board is found, but with this implementation, it is no longer necessary to check if the word contains a proposed letter (it always does), and there is never a need to continue the search after the bounds of the word have been found. Of course, to save a bit more time and avoid including the same word multiple times, the algorithm should only be run on _one_ of the letters when searching in the direction _along_ the proposal.
+
 ## Difficulty
 
-# Boards
+# A lesson in forward thinking
 
+Early in development, when Player AI was merely a small note on the mental roadmap, there was only a single _Board_ class. This class therefore held all functionality regarding not only the contents of the board, but also its rendering and user interaction. Validation and evaluation of plays, however, was handled by the overarching _Game_ class. This was all fine in the early stages when the game only supported human players, but trouble arose when Player AI came to be.
+
+See, Player AI needed a board to "experiment" on and a way to evaluate these experiments. However, this board should not be rendered, nor should a user be able to interact with it, and ideally, the evaluation methods should be available without the baggage of all the game logic. The first problem was solved by splitting the board class into two: the base class _VirtualBoard_ and, inheriting from it, _RenderedBoard_. The former would hold the contents of the board, as well as all the "backstage" functionality, while the latter would handle rendering and user interaction. This also facilitated a neat solution to the second problem: By giving VirtualBoard access to the game's dictionary, the evaluation methods could be moved out of the Game class and into VirtualBoard - code duplication was avoided, since the VirtualBoard's evaluation method would be available to the overarching Game. Player AI could now contain its own board to experiment on, complete with all the required content and with all the functions needed to manipulate its state and evaluate plays, but without rendering anything to the screen or handling user input. 
+
+While not particularly groundbreaking, the redesign process served as a bit of a lesson in forward thinking. Had Player AI's implementation been detailed earlier, the design could have been made more accommodating from the beginning.
+
+# Recycling
+
+Reusing the same code for things that might appear to be unrelated is a bit of a joke in game development, but like with many good jokes, it's not entirely untrue.
+
+![gamedev meme](https://github.com/Thomilist/wordfeud/assets/66553086/162a5f62-e634-4d15-8175-5fb380048c0c)
+
+For `Thomilist/wordfeud`, this is particularly relevant when it comes to the boards. Obviously, what the player considers _the board_ is implemented with a board class - RenderedBoard specifically, since it needs to be visible and interactive. However, that's not the only "board" that the player sees. When you think about it, the player's hand is really just a 1x7 board, right? In fact, there is nothing in the code that wouldn't work with a hand of arbitrary dimensions. 
+
+And how about the so-called _selection_? When the player selects a letter, it should follow the mouse. However, the Letter class is very basic; it merely contains the letter's text, type and value, and has nothing to do with rendering. For this, the _RenderedTile_, a subcomponent of the RenderedBoard, is used, as it is this component which is responsible for the rendering of letters. A single RenderedTile always follows the mouse, and, ironically, most of it isn't actually rendered at all! The black and dark grey background that is visible on the board and in the hand isn't shown for the selection, so it is only visible when a letter is "placed" on it. 
+
+Finally, the [Qt framwork](https://www.qt.io/product/framework) that is used in this project provides a convenient way to store settings persistently with its [QSettings class](https://doc.qt.io/qt-5/qsettings.html). Of course, `Thomilist/wordfeud` uses this to store the game's settings. But why stop at settings? Who says it can't be used to store other things as well? So yeah, have you ever wondered where the high scores are stored? They're stored alongside the game's settings, either in the registry (Windows) or in a hidden-away config file. Perhaps it's not _pretty_, but the user isn't supposed to see it anyways.
