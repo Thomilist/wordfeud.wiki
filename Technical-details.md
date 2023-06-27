@@ -164,14 +164,11 @@ Early in development, when Player AI was merely a small note on the mental roadm
 
 See, Player AI needed a board to "experiment" on and a way to evaluate these experiments. However, this board should not be rendered, nor should a user be able to interact with it, and ideally, the evaluation methods should be available without the baggage of all the game logic. The first problem was solved by splitting the board class into two: the base class _VirtualBoard_ and, inheriting from it, _RenderedBoard_. The former would hold the contents of the board, as well as all the "backstage" functionality, while the latter would handle rendering and user interaction. This also facilitated a neat solution to the second problem: By giving VirtualBoard access to the game's dictionary, the evaluation methods could be moved out of the Game class and into VirtualBoard - code duplication was avoided, since the VirtualBoard's evaluation method would be available to the overarching Game. Player AI could now contain its own board to experiment on, complete with all the required content and with all the functions needed to manipulate its state and evaluate plays, but without rendering anything to the screen or handling user input. 
 
-While not particularly groundbreaking, the redesign process served as a bit of a lesson in forward thinking. Had Player AI's implementation been detailed earlier, the design could have been made more accommodating from the beginning.
+While not particularly groundbreaking, the redesign process served as a lesson in forward thinking. Had Player AI's implementation been detailed earlier, the design could have been made more accommodating from the beginning.
 
 # Recycling
 
-Reusing the same code for things that might appear to be unrelated is a bit of a joke in game development, but like with many good jokes, it's not entirely untrue.
-
-![gamedev meme](https://github.com/Thomilist/wordfeud/assets/66553086/162a5f62-e634-4d15-8175-5fb380048c0c)
-<img src="[drawing.jpg](https://github.com/Thomilist/wordfeud/assets/66553086/162a5f62-e634-4d15-8175-5fb380048c0c)" alt="gamedev meme" width="200"/>
+Reusing the same code for things that might appear to be unrelated is [a bit of a joke](https://www.reddit.com/r/ProgrammerHumor/comments/138exid/helicopter_helicopter/) in game development, but like with many good jokes, it's not entirely untrue.
 
 For `Thomilist/wordfeud`, this is particularly relevant when it comes to the boards. Obviously, what the player considers _the board_ is implemented with a board class - RenderedBoard specifically, since it needs to be visible and interactive. However, that's not the only "board" that the player sees. When you think about it, the player's hand is really just a 1x7 board, right? In fact, there is nothing in the code that wouldn't work with a hand of arbitrary dimensions. 
 
