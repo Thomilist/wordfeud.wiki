@@ -1,5 +1,13 @@
 This section is provided for the curious minds who would like to understand a little bit more about what goes on behind the scenes.
 
+# The dictionary
+
+At the heart of any word game is the dictionary, and `Thomilist/wordfeud` is no exception. However, to cover a full language, such a dictionary needs to be massive. Indeed, the English dictionary used in `Thomilist/wordfeud` contains more than 370,000 unique words. That raises an important question: How do you scan the entire dictionary to find out if a word is valid while maintaining a responsive user experience? 
+
+The answer: You don't. Well, you *do* maintain a responsive user experience, of course, but with the right choice of data structure, dictionary iteration can be all but eliminated. Introducing the [hash table](https://en.wikipedia.org/wiki/Hash_table). By using a hashing function on the words in order to produce their indices, their positions in the dictionary are given away by the words themselves. Some iteration may still occur if multiple words yield the same value from the hashing function, but this takes vanishingly little time to sift through compared to the full dictionary.
+
+Populating the hash table with words does take a short moment, however. In fact, at program startup, the vast majority of the time is spent doing exactly that. Of course, the little bit of extra time spent hashing every word at startup is well worth it for the major performance gains the entire rest of the session.
+
 # Player AI
 
 Internally, the AI is referred to as _Player AI_. It is built on top of the normal _Player_ class, which already holds the name, score, hand and much more. Player AI then handles communication with the game, as well as packaging the work that will be carried out by a set of _Player AI Workers_ to figure out the best play.
@@ -119,7 +127,11 @@ However, with the algorithm's brute-force approach, it only matters if any word 
 
 #### Avoiding duplicate lookups
 
+Although all the tiles are unique in memory, some of them share key values. Many letters are represented more than once in the letter pool, but in terms of forming words, multiple instances of the same letter are all the same. With this in mind, yet another optimisation can be made. 
 
+To cover all combinations, Player AI iterates over all the letters in hand recursively. This is necessary for a hand where all letters are unique, but as soon as duplicate letters are introduced, many of the dictionary lookups become redundant. To avoid these, all tried combinations at every recursion depth are logged in a hash table, chosen here for its speed of insertion and retrieval, and because its lack of particular order is of no concern to this purpose. Before attempting validation or recursing further, whatever combination of letters is currently built up is tried against this hash table. If found, that means the combination has already been tried, and any further building upon it is cancelled, since no matter how the remaining letters are added, they will not yield a new combination.
+
+Perhaps the most impactful result of this optimisation is felt when wildcard letters are involved. Since these can and, during Player AI computation, will assume every possible letter, they are guaranteed to act as duplicates to every other letter in hand. Avoiding duplicate dictionary lookups therefore yields a massive and much needed speedup with wildcard letters in hand.
 
 #### More efficient implementations
 
