@@ -161,8 +161,8 @@ Enter the data race: The different Player AI Workers are all using the same lett
 2. A validly constructed word becomes invalid before evaluation, meaning Player AI misses a potential play.
 3. An invalidly constructed word becomes valid before evaluation, giving Player AI an extra chance to spot a potential play.
 4. A validly constructed and evaluated word has the wildcard text changed before saving the play, meaning Player AI now saves a different (and potentially invalid) word.
-5. A wildcard letter is used in two words, and the wildcard text is changed between evaluation of the two words. The first word is valid before with the original wildcard text, and the second word is valid with the changed text. Player AI therefore considers it valid and saves an invalid play.
-6. Multiple threads write to the same wildcard letter at the exact same time, leading to undefined results
+5. A wildcard letter is used in two words at the same time, and the wildcard text is changed between evaluation of the two words. The first word is valid with the original wildcard text, while the second word is valid with the changed text. Player AI therefore considers it valid and saves a potentially invalid play.
+6. Multiple threads write to the same wildcard letter at the exact same time, leading to undefined results.
 
 Scenario 1 is likely to be the most common outcome, and it also has no effect on the game. Scenarios 2 and 3 technically do influence the game slightly, but with how many potential plays are available on a given turn, it is unlikely to be noticeable. Scenarios 4 and 5 can both cause Player AI to attempt to lock in an invalid play, leading to a softlock. Scenario 6 can cause... well, [anything](https://en.wikipedia.org/wiki/Undefined_behavior) really, including a program crash.
 
