@@ -135,7 +135,7 @@ Perhaps the most impactful result of this optimisation is felt when wildcard let
 
 #### More efficient implementations
 
-Running less work through the same algorithms is one way to save time, but replacing an algorithm with a more efficient one, while typically less obvious to spot and more difficult to implement, is just as valid. An example of this is found in word finding algorithm, which is run immediately after a successful placement check to determine which new words have been formed by a proposal.
+Running less work through the same algorithms is one way to save time, but replacing an algorithm with a more efficient one, while typically less obvious to spot and more difficult to implement, is just as valid. An example of this is found in the word finding algorithm, which is run immediately after a successful placement check to determine which new words have been formed by a proposal.
 
 In the original implementation, the word finding algorithm iterated over every line on the board, looking through the line one space at a time. When a letter was found, it would be noted, and every successive letter would be appended to the note. Once an empty space or the far edge of the board was reached, it would check if any of the noted letters were proposed this turn. If so, a new word was found. If not, and if there was more board left in the line, it would continue searching for a new word further down the line. Otherwise, it would simply return without finding a new word.
 
