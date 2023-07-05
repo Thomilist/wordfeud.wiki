@@ -107,10 +107,6 @@ In many cases, some lines on the board will be completely irrelevant, as no matt
 
 Finding the irrelevant lines is trivial: If there is no letter on or adjacent to the line, and if the start space is not on the line, then the line is irrelevant. It can then be skipped entirely when iterating over the lines on the board, saving countless meaningless checks. 
 
-#### Skipping irrelevant positions
-
-A line being relevant does not 
-
 #### Pre-validating placements
 
 A human player can place letters wherever they please, so for them, the placement checks need to be rigorous. However, the placement habits of Player AI can be restricted and well-defined, so it should be possible to get away with a less thorough placement check here, or perhaps no placement check at all. After all, if it can be guaranteed that an invalid placement will never occur, why even check?
@@ -122,6 +118,8 @@ To fulfill the final requirement, the board is first run through what has here b
 ![touch evaluation](https://github.com/Thomilist/wordfeud/blob/main/docs/images/touch_evaluation.png)
 
 On the picture, spaces with touch value 1 have been marked, with touch value 0 being omitted for clarity. The result is a board perhaps more reminiscent of Minesweeper than Wordfeud. The touch evaluation is used in the algorithm right after a letter is placed, but before the proposed play is evaluated. The algorithm keeps track of a touch score, and whenever a letter is placed, the touch value of the space it is placed on is added to the touch score. If the score is greater than 0, that then means the proposal is connected to the start, either directly or through other letters, and only then is the proposal evaluated. Correspondingly, the touch value is subtracted from the touch score again once the letter is removed.
+
+In addition to this, the touch evaluation is also used at an earlier stage of the algorithm to determine if a position is even relevant at all. While irrelevant lines have been filtered out already, there may still be spaces within the relevant lines which, based on placement rules and the number of available tiles, cannot yield a valid play if a word is started from there. To identify these irrelevant spaces within a line, the algorithm looks at each position together with the next spaces in the line until the spaces considered are equal in number to the available tiles in hand. If none of these spaces have a touch score of 1, the position is deemed irrelevant and no word forming attempts will start on it. Naturally, this check is performed independently for the two directions (horisontal and vertical).
 
 #### Exiting word evaluation early
 
