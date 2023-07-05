@@ -2,7 +2,7 @@ The goal of the game is to score points by placing letters on the board to form 
 
 # Interface
 
-![interface](https://github.com/Thomilist/wordfeud/assets/66553086/031baa1a-8fa1-4785-81fd-d1ea7ed20459)
+![interface](https://github.com/Thomilist/wordfeud/blob/main/docs/images/interface.png)
 
 As shown on the picture above, the interface can be divided into seven elements:
 
@@ -24,11 +24,11 @@ The header contains a bit of information about the ongoing game. Each players na
 
 There are two types of tile: _normal_ and _wildcard_. Normal tiles represent a single letter, and they are labeled with a points value in the top right corner. 
 
-![normal letter](https://github.com/Thomilist/wordfeud/assets/66553086/055d1324-9504-442b-9c3f-2379b8bdc47a)
+![normal letter](https://github.com/Thomilist/wordfeud/blob/main/docs/images/normal_letter.png)
 
 On the other hand, wildcard tiles do not represent a specific letter. Instead, the tile is drawn blank. When placed on the board, it will prompt the player to choose which letter the tile will represent. Placing a wildcard tile back in the hand will unset the letter. Wildcards are very flexible, but the downside is that they have a value of 0 points.
 
-![wildcard letter](https://github.com/Thomilist/wordfeud/assets/66553086/3c9c4a27-ec09-4dd6-bd91-8872d7ca8418)
+![wildcard letter](https://github.com/Thomilist/wordfeud/blob/main/docs/images/wildcard_letter.png)
 
 In a typical game, the majority of the tiles will be of the normal, fixed-letter variety, while only a couple of wildcard tiles will be present.
 
