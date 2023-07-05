@@ -115,7 +115,7 @@ The original algorithm is actually already close to achieving this goal. Iterati
 
 To fulfill the final requirement, the board is first run through what has here been called a _touch evaluation_. Every space on the board is assigned a touch value, either 0 or 1. When no letters have been placed, this assignment is trivial: the start space is assigned 1, and every other space is assigned 0. However, slightly more effort is required for touch evaluations of more developed boards. In these cases, every space on the board is iterated over, and for each one, its neighbouring spaces are checked. If any of the evaluated space's neighbouring spaces contain a letter, the evaluated space is assigned the touch value 1. Otherwise, it is assigned 0. This is perhaps more easily understood with a picture, as seen below:
 
-![image](https://github.com/Thomilist/wordfeud/assets/66553086/c84b523d-428a-49d7-a1b6-cd9c5531714a)
+![touch evaluation](https://github.com/Thomilist/wordfeud/blob/main/docs/images/touch_evaluation.png)
 
 On the picture, spaces with touch value 1 have been marked, with touch value 0 being omitted for clarity. The result is a board perhaps more reminiscent of Minesweeper than Wordfeud. The touch evaluation is used in the algorithm right after a letter is placed, but before the proposed play is evaluated. The algorithm keeps track of a touch score, and whenever a letter is placed, the touch value of the space it is placed on is added to the touch score. If the score is greater than 0, that then means the proposal is connected to the start, either directly or through other letters, and only then is the proposal evaluated. Correspondingly, the touch value is subtracted from the touch score again once the letter is removed.
 
