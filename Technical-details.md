@@ -103,7 +103,7 @@ In the actual code, iterating over all the spaces on the board is done by first 
 
 In many cases, some lines on the board will be completely irrelevant, as no matter how many letters are placed in any position along them, the placement will be invalid. An example of such a case can be seen on the picture below, where the irrelevant lines have been marked with red:
 
-![irrelevant_lines](https://github.com/Thomilist/wordfeud/assets/66553086/125adc68-f197-48ef-917b-dfdf8e1563d9)
+![irrelevant_lines](https://github.com/Thomilist/wordfeud/blob/main/docs/images/irrelevant_lines.png)
 
 Finding the irrelevant lines is trivial: If there is no letter on or adjacent to the line, and if the start space is not on the line, then the line is irrelevant. It can then be skipped entirely when iterating over the lines on the board, saving countless meaningless checks. 
 
