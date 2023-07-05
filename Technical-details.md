@@ -97,7 +97,7 @@ The basic algorithm is not particularly efficient. It completely disregards the 
 
 When the aim is to reduce computation time, there are (in very broad terms) two options: make the code do less, or throw more hardware at the problem. As it turns out, Player AI has obvious steps to take down both paths. Let's first start by doing less, since these optimisations will benefit all users regardless of hardware.
 
-#### Ignoring irrelevant lines
+#### Skipping irrelevant lines
 
 In the actual code, iterating over all the spaces on the board is done by first iterating over the two directions (horisontal and vertical), then iterating over the lines that align with these directions (from index 0 to 14), and finally iterating within these lines (again from index 0 to 14 since the board is a perfect square). 
 
@@ -106,6 +106,10 @@ In many cases, some lines on the board will be completely irrelevant, as no matt
 ![irrelevant_lines](https://github.com/Thomilist/wordfeud/blob/main/docs/images/irrelevant_lines.png)
 
 Finding the irrelevant lines is trivial: If there is no letter on or adjacent to the line, and if the start space is not on the line, then the line is irrelevant. It can then be skipped entirely when iterating over the lines on the board, saving countless meaningless checks. 
+
+#### Skipping irrelevant positions
+
+A line being relevant does not 
 
 #### Pre-validating placements
 
@@ -147,7 +151,7 @@ This is where doing less in the code ends and throwing more hardware at the prob
 
 A key to parallelisation is that each chunk of work should be independent of the others. This allows them to run in any order or indeed completely in parallel. Code constructs such as `for` loops can be obvious candidates for this, and Player AI is packed full of them. Before getting started, however, it is worth thinking about what type of hardware Player AI is targeting. Spawning a new thread for every loop iteration in the algorithm would result in many thousand threads, requiring a substantial supercomputer to run all of them in parallel. Additionally, many of the threads would have relatively little work to do, meaning the overhead of packaging and distributing the work, as well as creating and cleaning up the threads themselves, would become a significant burden - not to mention the increased memory footprint of all the distributed work. Considering the comparatively modest thread counts of CPUs found in personal computers, less aggressive threading appears to be the better option. 
 
-A simple way to split the work is to divide it into one package for every line on the board. With 15 rows and 15 columns, this results in 30 threads. This is still significantly more than the 4-12 threads found in many contemporary personal computers. However, it is likely that only some of the threads will have a lot of work to do, so spreading the work over 30 threads means it will still be decently parallelised after some of the threads finish early. 
+A simple way to split the work is to divide it into one package for every line on the board. With 15 rows and 15 columns, this results in up to 30 threads. Skipping irrelevant lines reduces this number somewhat, particularly early in the game, but there will often still be significantly more than the 4-12 threads found in many contemporary personal computers. However, it is likely that only some of the threads will have a lot of work to do, so spreading the work over up to 30 threads means it will still be decently parallelised after some of the threads finish early. 
 
 ##### A classic parallelisation pitfall
 
