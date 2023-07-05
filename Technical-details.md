@@ -208,7 +208,7 @@ From testing, a range of randomly generated numbers from 0 to 50,000 was found t
 
 To visualise the reference value scaling in relation to points values and difficulty settings, they have been plotted on the chart below. Do note that the vertical axis tops out at only 10,000, while the random range is five times greater. Additionally, the reference value for difficulty 10 is not used, since the highest difficulty excludes the difficulty scaling entirely, resulting in the highest possible value play.
 
-![difficulty](https://github.com/Thomilist/wordfeud/assets/66553086/1ce42635-ce33-4f8e-b793-d192ced95730)
+![difficulty](https://github.com/Thomilist/wordfeud/blob/main/docs/images/difficulty.png)
 
 Given that the highest difficulty setting produces the best plays that Player AI can possibly do, it makes sense to present the difficulty options as percentages, with the highest setting being 100%. The lowest difficulty setting then becomes 10%.
 
