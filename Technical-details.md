@@ -21,7 +21,7 @@ But what makes a play the *best*? Is it simply the amount of points it yields he
 These and more are all questions worth asking when designing a Wordfeud AI, but they should be held up against tangible design goals. For Player AI, these were the following:
 
 1. It must be a strong opponent; it should beat the average player handily.
-2. It must be fast; turns should be measured in seconds, not minutes, and a full game of AI vs. AI should be concluded in only a few minutes.
+2. It must be fast; turns should be measured in seconds, not minutes, and a full game of AI vs. AI should be concluded in only a few minutes at most.
 3. It must be error-free; invalid plays, softlocks and hardlocks are not acceptable and should never occur.
 4. It does not have to be perfect; it is okay disregard pieces of information, to miss the "best" play (if this is even possible to define objectively), and to lose to top-level players or a perfect opponent.
 
