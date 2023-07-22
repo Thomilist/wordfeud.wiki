@@ -30,7 +30,7 @@ This settings determines the colour of the letters, both in hand and on the boar
 ## Dictionaries to load
 
 Applies: next program start<br>
-Default: Danish, English
+Default: `Danish`, `English`
 
 This setting controls which dictionaries are loaded at program startup. Only loaded dictionaries can be use for play and in the dictionary lookup tool. Every dictionary selected here adds to the startup time, but aside from memory usage, they have no performance impact once loaded.
 
