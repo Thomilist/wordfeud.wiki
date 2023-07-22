@@ -30,4 +30,14 @@ The word list source is what defines the valid words. It must be a single plain 
 
 The list of biased words defines the words that AI-controlled players are more likely to play than other words. This can add a bit of "personality" to the AI opponent. As with the word list source, the biased words must be contained in a single plain text file (.txt) with one word per line. Duplicate words are still allowed, and any words present in the biased words source are also included in the main word list. Again, the [...] button is used to select the source file. Biased words are optional, and the source file can be deselected again using the "Clear" button.
 
+### Letter pool
+
+
+
+### Dictionary name
+
+The dictionary name determines the path that the dictionary is saved to and the name it is displayed with. This means that saving with a name that is already in use will overwrite the existing dictionary. The editor will indicate if a name in use below the input line.
+
+When launching with "Create new" or "Open copy of existing", the editor ensures that a unique name is suggested. With "Edit existing", the name of the selected dictionary is used without modification. However, the name can be changed at will, and it is the dictionary name - not the launch mode - that determines the save path and whether or not overwriting occurs.
+
 ## Raw files
