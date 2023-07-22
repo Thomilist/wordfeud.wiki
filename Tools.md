@@ -12,6 +12,6 @@ Only loaded dictionaries (the same dictionaries that are available for play) can
 
 # Dictionary editor
 
-_Main article: [Dictionary editor](https://github.com/Thomilist/wordfeud/wiki/Dictionary-Editor/)_
+_Main article: [Dictionary editor](https://github.com/Thomilist/wordfeud/wiki/Dictionary-Editor//)_
 
 The dictionary editor is a tool which facilitates the creation, editing and deletion of dictionaries. To create a dictionary, the user supplies a list of words and defines the letter pool, saving the dictionary under a name that can then be found in the settings menu.
