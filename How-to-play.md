@@ -20,7 +20,7 @@ Now that these have been named, we can move on to more detailed explanations wit
 
 The header contains a bit of information about the ongoing game. Each player's name and score is displayed at the sides, with an indication below the score showing whose turn it is. In the middle, the header also displays information about the last turn - which player made what play and for how many points.
 
-# Tiles and Letters
+# Tiles and letters
 
 There are two types of tile: _normal_ and _wildcard_. Normal tiles represent a single letter, and they are labeled with a points value in the top right corner. 
 
@@ -32,7 +32,7 @@ On the other hand, wildcard tiles do not represent a specific letter. Instead, t
 
 In a typical game, the majority of the tiles will be of the normal, fixed-letter variety, while only a couple of wildcard tiles will be present.
 
-# The Hand
+# The hand
 
 Each player has a hand with seven spaces for tiles. At the start of a player's turn, letters will be drawn at random from the letter pool and added to the player's hand until either the hand is full or the letter pool is empty. The letter pool display at the bottom right of the interface shows how many letters remain to be drawn. 
 
@@ -48,7 +48,7 @@ Placing tiles on the board works the same way as in the hand. Select a tile from
 
 With one or more tiles proposed, the _play_ button is available. Pressing the play button will attempt to validate the words formed by the proposed tiles, and, if successful, will calculate the points value of the play and lock the proposed letters in place. The player's turn is then ended, and the newly-locked tiles will be drawn with a yellow tint until the end of the next turn, at which point they will return to their original white colouring.
 
-# Word Validation
+# Word validation
 
 For a play to be accepted, its placement must be valid, and any and all words formed must be found in the game's dictionary. 
 
@@ -60,7 +60,7 @@ Every word formed with the proposed tiles, both along and across the proposal, i
 
 In addition to running when a player locks in a play, the validation check is also performed every time a tile is proposed or unproposed. The result of the validation is shown on the proposed play display. If the display shows _invalid_, the proposal did not pass validation. Pressing the play button will reveal why the proposal failed in more detail, either informing the player about invalid placement or, if the placement is valid, invalid words.
 
-# Points Calculation
+# Points calculation
 
 Every letter included in the proposed words, both proposed and already placed, is counted towards the points calculation. Since proposed letters can each create up to two new words (horisontally and vertically), their value can count twice. 
 
@@ -70,13 +70,13 @@ An additional 40 points is awarded if a player successfully uses all seven lette
 
 To help the player decide on their plays, the proposed play display will show the points value of the current proposal if it is found to be valid. 
 
-## Ending the Game
+## Ending the game
 
 There are two ways for the game to end. The first option is if three turns in a row are passed. This would typically be the case if neither player can find a valid play and the letter pool is empty, meaning swapping is not an option. The second option is if the letter pool is empty and a player empties their hand. 
 
 When the game ends, each player has the combined value of the letters in their hand substracted from their total score. This same amount is then added to the opponent's hand if theirs is empty. Then, the player with the highest score wins the game - or a draw is declared if the scores are equal.
 
-# Menu Items
+# Menu items
 
 The menu bar in the top left corner of the program contains a few different items, ranging from settings and high scores to help and updates.
 
