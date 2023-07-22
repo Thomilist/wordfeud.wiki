@@ -92,7 +92,7 @@ drillability
 ...
 ```
 
-The letter list is a plain text file formatted as comma-separated values (.csv). Each line corresponds to one entry in the letter pool specification, with the format being `text,count,points`. All letter text should be uppercase, and the count and points values should be integers. The count must be at least 1, but the points can be any integer, though extreme values may not display properly. There must be exactly three columns (two commas) for a line to be counted towards the letter pool.
+The letter list is a plain text file formatted as comma-separated values (.csv). Each line corresponds to one entry in the letter pool specification, with the format being `text,count,points`. All letter text should be uppercase, and the count and points values should be integers. The count must be at least 1, but the points can be any integer, though extreme values may not display properly. There must be exactly three columns (two commas) for a line to be counted towards the letter pool. Duplicate entries are allowed, and they will all be added.
 
 To add 5 tiles with the letter D with a value of 2, the line `D,5,2` should be used. To add 2 wildcard tiles with a value of 0, the line `,2,0` should be used, leaving the `text` portion completely empty. The default English letter list is as follows:
 
