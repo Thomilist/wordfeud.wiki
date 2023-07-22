@@ -18,4 +18,16 @@ Finally, "Delete existing" is used when a dictionary should be permanently remov
 
 ![dictionary editor](https://github.com/Thomilist/wordfeud/blob/main/docs/images/dictionary_editor.png)
 
+The editor is split into three panes for the word list, letter pool and dictionary name respectively.
+
+### Word list
+
+#### Word list source
+
+The word list source is what defines the valid words. It must be a single plain text file (.txt) containing one word per line. Duplicate words are allowed, since they will only be included once. To specify the file, simply click on the [...] button to the right of the input line and select the file via the dialog. The word list source is mandatory.
+
+#### Biased words source
+
+The list of biased words defines the words that AI-controlled players are more likely to play than other words. This can add a bit of "personality" to the AI opponent. As with the word list source, the biased words must be contained in a single plain text file (.txt) with one word per line. Duplicate words are still allowed, and any words present in the biased words source are also included in the main word list. Again, the [...] button is used to select the source file. Biased words are optional, and the source file can be deselected again using the "Clear" button.
+
 ## Raw files
