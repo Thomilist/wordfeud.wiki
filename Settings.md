@@ -1,6 +1,6 @@
 The settings menu can be accessed from the menu bar in the top left corner of the program under Game, then Settings. All settings are applied when the program starts, some when a new game is started, and a few can be applied from the next turn or even immediately. The settings menu is divided into five groups: a general group, a startup group, a group for AI-specific settings, and two groups of player-specific settings (one for each player).
 
-![settings](https://github.com/Thomilist/wordfeud/blob/main/docs/images/settings.png?)
+![settings](https://github.com/Thomilist/wordfeud/blob/main/docs/images/settings.png)
 
 # General
 
