@@ -10,14 +10,5 @@ The length of the word is also displayed here as a number of characters out of 1
 
 # Dictionary editor
 
+_Main article: [Dictionary editor](https://github.com/Thomilist/wordfeud/wiki/Dictionary-Editor/)_
 
-
-## Launcher
-
-![dictionary editor launcher](https://github.com/Thomilist/wordfeud/blob/main/docs/images/dictionary_editor_launcher.png)
-
-## Editor
-
-![dictionary editor](https://github.com/Thomilist/wordfeud/blob/main/docs/images/dictionary_editor.png)
-
-## Raw 
