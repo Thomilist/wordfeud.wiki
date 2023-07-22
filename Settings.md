@@ -1,4 +1,4 @@
-The settings menu can be accessed from the menu bar in the top left corner of the program under Game, then Settings. All settings are applied when a new game is started, but a few of the settings can also be applied mid-game or even immediately. Mid-game application takes effect at the start of the next turn. The settings menu is divided into four groups: a general group, two groups of player-specific settings (one for each player), and a group for AI-specific settings.
+The settings menu can be accessed from the menu bar in the top left corner of the program under Game, then Settings. All settings are applied when the program starts, some when a new game is started, and a few can be applied from the next turn or even immediately. The settings menu is divided into five groups: a general group, a startup group, a group for AI-specific settings, and two groups of player-specific settings (one for each player).
 
 ![settings](https://github.com/Thomilist/wordfeud/blob/main/docs/images/settings.png)
 
@@ -24,6 +24,33 @@ Applies: immediately<br>
 Default: `Default`
 
 This settings determines the colour of the letters, both in hand and on the board. By default, letters and their points value is drawn in black. Changing this settings to `Player colour` will instead colour them according to the player that drew them from the letter pool - red for player 1 and blue for player 2. This does not affect the colour of the tiles themselves, only the writing.
+
+# Startup settings
+
+## Dictionaries to load
+
+Applies: next program start<br>
+Default: Danish, English
+
+This setting controls which dictionaries are loaded at program startup. Only loaded dictionaries can be use for play and in the dictionary lookup tool. Every dictionary selected here adds to the startup time, but aside from memory usage, they have no performance impact once loaded.
+
+# AI settings
+
+The settings found here apply to the AI in general, and not just to one instance of the AI controlling a player.
+
+## Minimum turn time
+
+Applies: next turn<br>
+Default: `2 seconds`
+
+This is the minimum amount of time that will pass from the start of an AI's turn until the AI starts placing tiles on the board (or swaps or passes). Some turns may be longer than this value, specifically turns near the end of the game when many tiles are on the board, and especially turns where the AI has a wildcard in hand. The delay is especially relevant near the end of the game when the AI has fewer than seven tiles in hand, since finding the best play takes much less time then.
+
+## Letter placing delay
+
+Applies: next turn<br>
+Default: `100 ms`
+
+This is the delay that the AI will wait between placing each tile when it has decided on its move. This delay also applies when the AI decides to swap tiles.
 
 # Player settings
 
@@ -58,21 +85,3 @@ Applies: next game<br>
 Default: `30%`
 
 This setting adjusts the proficiency of the AI. At the highest setting, 100%, the AI will always find the play that provides the most points on any given turn. At the lowest setting, 10%, the AI will miss out on many points, locking in mostly low-value plays or even passing turns entirely. 
-
-# AI settings
-
-The settings found here apply to the AI in general, and not just to one instance of the AI controlling a player.
-
-## Minimum turn time
-
-Applies: next turn<br>
-Default: `2 seconds`
-
-This is the minimum amount of time that will pass from the start of an AI's turn until the AI starts placing tiles on the board (or swaps or passes). Some turns may be longer than this value, specifically turns near the end of the game when many tiles are on the board, and especially turns where the AI has a wildcard in hand. The delay is especially relevant near the end of the game when the AI has fewer than seven tiles in hand, since finding the best play takes much less time then.
-
-## Letter placing delay
-
-Applies: next turn<br>
-Default: `100 ms`
-
-This is the delay that the AI will wait between placing each tile when it has decided on its move. This delay also applies when the AI decides to swap tiles.
